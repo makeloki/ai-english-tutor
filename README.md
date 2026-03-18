@@ -1,6 +1,6 @@
 # 🇬🇧 AI English Tutor Bot
 
-Телеграм-бот на базе ИИ для изучения английского языка. Проект создан в рамках исследования «Влияние ИИ на изучение языков».
+Телеграм-бот на базе ИИ для изучения английского языка. Проект упакован в Docker-контейнер для удобного развертывания.
 
 ## 🚀 Основные функции
 * **Интеллектуальный диалог:** Общение с моделью GigaChat (Sber).
@@ -9,11 +9,11 @@
 
 ## 🛠 Стек технологий
 * **Language:** Python 3.12
-* **Framework:** aiogram 3.x (асинхронная работа)
+* **Framework:** aiogram 3.x
 * **AI Engine:** GigaChat API
-* **Infrastructure:** Linux (Ubuntu), python-dotenv, Git
+* **Infrastructure:** Docker, Docker Compose, Linux
 
-## 📦 Установка и запуск
+## 📦 Запуск через Docker (Рекомендуется)
 
 1. **Клонируйте репозиторий:**
    ```bash
@@ -21,20 +21,18 @@
    cd ai-english-tutor
    ```
 
-2. **Настройте окружение:**
-   Создайте файл `.env` и добавьте туда свои ключи:
-   ```env
-   TELEGRAM_TOKEN=ваш_токен
-   GIGACHAT_CREDENTIALS=ваш_ключ
+2. **Создайте файл .env** и добавьте туда свои ключи (см. пример выше).
+
+3. **Запустите проект одной командой:**
+   ```bash
+   sudo docker-compose up --build -d
    ```
 
-3. **Запустите через venv:**
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate
-   pip install -r requirements.txt
-   python3 bot.py
-   ```
+## 🛠 Ручной запуск (venv)
+Если вы хотите запустить бота без Docker:
+1. `python3 -m venv venv && source venv/bin/activate`
+2. `pip install -r requirements.txt`
+3. `python3 bot.py`
 
 ---
 *Developed by Maxim as a DevOps Portfolio Project.*
